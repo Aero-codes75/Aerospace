@@ -1,0 +1,12 @@
+d=int(input('which formula do you want to use?1 or 2? '))
+c=int(input('acceleration? '))
+b=int(input('time? '))
+a=int(input('initial velocity? '))
+def first_formula(u,t,a,d):
+ if d==1:
+  s=(u*t)+((a*t*t)/2)
+  print(s)
+ if d==2:
+  v=u+(a*t)
+  print(v)
+first_formula(a,b,c,d) 
