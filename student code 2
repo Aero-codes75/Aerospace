@@ -1,0 +1,74 @@
+a= int(input('How many subjects? '))
+b=input('which subjects? ')
+b=b.lower()
+b=b.split()
+f=int(input('Highest attainable marks in one subject? '))
+subjects=['math','science','sst','marathi','hindi','english','IT']
+is_subset= all(item in subjects for item in b)
+total_marks=0
+myset=set()
+lowest=None
+highest=None
+c=0
+while is_subset==False:
+  print('Redo')
+  b2=input('input correct subjects ')
+  b2=b2.lower()
+  b2=b2.split()
+  all_set=all(item in subjects for item in b2)
+  if all_set==True:
+    break
+#if b2 in subjects:
+  #h=b2
+#else:
+  #h=b
+
+while len(b) != a :
+  print('redo. Number of inputs does not match')
+  b1=input('which subjects? ')
+  b1=b1.lower()
+  b1=b1.split()
+  if len(b1)==a:
+    break
+if len(b) !=a:
+  g=b1
+else:
+  g=b
+   
+
+for i in range(0,a):
+  c=float(input(f'{g[i]} marks?  '))
+  if c<=f:  
+    total_marks+=c
+    myset.add(c)
+    if lowest is None or c<lowest:
+       lowest=c
+       lowest_subject=g[i]
+    if highest is None or c>highest:
+       highest=c
+       highest_subject=g[i]
+    
+  else:
+    print('enter a valid number')
+    c=float(input(f'{g[i]} marks?  '))
+    break
+
+if c<=f:
+ print('total : ',total_marks)
+ print(f'Your average: {total_marks/a}')
+ if highest is not None:
+  print('Highest score: ',highest,'in',highest_subject)
+ if lowest is not None and lowest !=f:
+  print('Lowest score: ',lowest,'in ',lowest_subject)
+  p=(total_marks/(a*f))*100
+  print(f'Percentage: {p}')
+ else:
+  print('WOW!! you scored highest marks in all subjects!!')
+ if len(myset)==1:
+   print('no lowest')
+ else:
+   print(f'improvement needed in {lowest_subject}')
+ if p>98:
+   print('Elite score!')
+else:
+  pass 
